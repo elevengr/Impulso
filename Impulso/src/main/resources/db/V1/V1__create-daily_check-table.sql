@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+CREATE TABLE IF NOT EXISTS daily_check {
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    check_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    completed BOOLEAN DEFAULT FALSE,
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    goal_id UUID REFERENCES goal(id) ON DELETE CASCADE,
+}
