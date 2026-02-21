@@ -20,10 +20,13 @@ public class Goal {
     @GeneratedValue
     private UUID id;
 
+    private String name;
     private String description;
-    private Number difficulty;
 
-    @OneToOne
-    @JoinColumn(name = "user_id")
-    private Users user_id;
+    @Column(name = "difficulty")
+    private Integer difficulty;
+
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_id", nullable = false)
+    private Users user;
 }
