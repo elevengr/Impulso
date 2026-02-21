@@ -2,7 +2,9 @@ package com.nunes.Impulso.service;
 
 import com.nunes.Impulso.domain.users.Users;
 import com.nunes.Impulso.repository.UserRepository;
+import com.nunes.Impulso.security.JWTService;
 import lombok.*;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -10,13 +12,17 @@ import org.springframework.stereotype.Service;
 public class UserService {
     private final UserRepository userRepository;
 
-    public void createUser (Users user) {
+    public ResponseEntity<String> createUser (Users user) {
         Users userToSave = new Users();
 
         userToSave.setName(user.getName());
         userToSave.setEmail(user.getEmail());
-        userToSave.setPreferred_time(user.getPreferred_time());
+        userToSave.setPreferredTime(user.getPreferredTime());
 
         userRepository.save(userToSave);
+
+        String userIdToString = userToSave.getId().toString();
+
+        return ResponseEntity.status(201).body(JWTService.generateToken(userIdToString));
     };
 }
