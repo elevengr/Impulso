@@ -35,9 +35,5 @@ public class Users {
 
     @NotBlank(message = "Preferred time is required")
     @Size(min = 5, max = 10, message = "Preferred time must be between 5 and 10 characters")
-    private String preferred_time;
-
-    @JoinColumn(name = "goal_id")
-    @ManyToOne
-    private Goal goal_id;
+    private String preferredTime;
 }
