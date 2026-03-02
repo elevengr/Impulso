@@ -22,14 +22,14 @@ public class DailyCheck {
     @GeneratedValue
     private UUID id;
 
-    private Timestamp check_date;
+    private Timestamp checkDate;
     private Boolean completed;
 
     @JoinColumn(name = "user_id")
     @ManyToOne
-    private Users user_id;
+    private Users user;
 
     @JoinColumn(name = "goal_id")
     @ManyToOne
-    private Goal goal_id;
+    private Goal goal;
 }
