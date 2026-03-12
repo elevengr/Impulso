@@ -10,4 +10,8 @@ import java.util.UUID;
 public interface DailyCheckRepository extends JpaRepository <DailyCheck, UUID> {
 
     List<DailyCheck> findAllByUserId(UUID uuid);
+
+    List<DailyCheck> findAllById(UUID goalId);
+
+    List<DailyCheck> findByGoalId(UUID goalId);
 }
