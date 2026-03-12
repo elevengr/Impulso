@@ -25,4 +25,16 @@ public class UserService {
 
         return ResponseEntity.status(201).body(JWTService.generateToken(userIdToString));
     };
+
+    public ResponseEntity<String> loginUser (String email) {
+        Users userToLogin = userRepository.findByEmail(email);
+
+        if (userToLogin == null) {
+            return ResponseEntity.status(404).body("User not found");
+        }
+
+        String userIdToString = userToLogin.getId().toString();
+
+        return ResponseEntity.status(200).body(JWTService.generateToken(userIdToString));
+    }
 }

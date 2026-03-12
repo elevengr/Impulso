@@ -4,10 +4,7 @@ import com.nunes.Impulso.domain.users.Users;
 import com.nunes.Impulso.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/user")
@@ -19,4 +16,9 @@ public class UserController {
     public ResponseEntity<String> createUser (@RequestBody Users user) {
         return userService.createUser(user);
     };
+
+    @GetMapping("/login")
+    public ResponseEntity<String> loginUser (@RequestBody String email) {
+        return userService.loginUser(email);
+    }
 }
