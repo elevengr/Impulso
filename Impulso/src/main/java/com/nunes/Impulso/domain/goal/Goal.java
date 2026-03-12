@@ -23,6 +23,9 @@ public class Goal {
     private String name;
     private String description;
 
+    @Column(name = "current_streak")
+    private Double currentStreak;
+
     @Column(name = "difficulty")
     private Integer difficulty;
 
