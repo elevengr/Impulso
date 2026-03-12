@@ -30,6 +30,7 @@ public class GoalService {
         goalToSave.setDescription(goal.getDescription());
         goalToSave.setDifficulty(50); // This value not permanent is temporary
         goalToSave.setUser(user);
+        goalToSave.setCurrentStreak(0.0);
 
         goalRepository.save(goalToSave);
 
