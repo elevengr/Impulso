@@ -1,35 +1,27 @@
-HELP.md
+### Java/Maven ###
 target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+*.jar
+*.war
+*.zip
+*.tar.gz
+*.rar
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
+out/
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+### Configurações de Ambiente (Segurança) ###
+# Isso impede que o application.properties (com suas senhas) suba
+**/src/main/resources/application.properties
+.env
 
-!**/src/main/resources/application.properties
-
-### VS Code ###
+### Outras IDEs ###
 .vscode/
+.settings/
+.classpath
+.project
+.factorypath
+bin/
