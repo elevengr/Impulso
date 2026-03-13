@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="SqlDialectMappings">
-    <file url="file://$PROJECT_DIR$/Impulso/src/main/resources/db/V1/V1__create-daily_check-table.sql" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/Impulso/src/main/resources/db/V1/V1__create-goal-tabel.sql" dialect="GenericSQL" />
-  </component>
-</project>
