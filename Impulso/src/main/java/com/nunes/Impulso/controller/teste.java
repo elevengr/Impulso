@@ -1,7 +1,7 @@
 package com.nunes.Impulso.controller;
 
-import com.nunes.Impulso.core.Streak;
-import com.nunes.Impulso.core.SuccessRate;
+
+import com.nunes.Impulso.core.AgentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,19 +10,17 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/teste")
 public class teste {
-    @Autowired
-    private Streak streak;
 
     @Autowired
-    private SuccessRate successRate;
+    private AgentService agentService;
 
-    @GetMapping("/streak")
-    public void test () {
-        streak.calculateStreak();
+    @GetMapping("/decision")
+    public void decision (@RequestHeader("Authorization") String userId) {
+        agentService.processAction(UUID.fromString(userId));
     }
 
-    @PostMapping("/success")
-    public Double testSuccessRate (@RequestBody Integer intervalDays, @RequestHeader("Authorization") String Token) {
-        return successRate.calculateSuccessRate(intervalDays, Token);
+    @GetMapping("/learn")
+    public void learn () {
+        agentService.processLearn();
     }
 }

@@ -14,6 +14,6 @@ public class GoalController {
 
     @PostMapping("/create")
     public ResponseEntity<String> createGoal(@RequestBody Goal goal, @RequestHeader("Authorization") String token) {
-        return goalService.createGoal(goal, token);
+        return ResponseEntity.status(201).body(goalService.createGoal(goal, token));
     }
 }

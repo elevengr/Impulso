@@ -14,11 +14,11 @@ public class UserController {
 
     @PostMapping("/create")
     public ResponseEntity<String> createUser (@RequestBody Users user) {
-        return userService.createUser(user);
+        return ResponseEntity.status(201).body(userService.createUser(user));
     };
 
     @GetMapping("/login")
     public ResponseEntity<String> loginUser (@RequestBody String email) {
-        return userService.loginUser(email);
+        return ResponseEntity.status(200).body(userService.loginUser(email));
     }
 }

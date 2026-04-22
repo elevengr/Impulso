@@ -32,8 +32,4 @@ public class Users {
     @Size(max = 150, message = "Email must be between 100 and 250 characters")
     @Email
     private String email;
-
-    @NotBlank(message = "Preferred time is required")
-    @Size(min = 5, max = 10, message = "Preferred time must be between 5 and 10 characters")
-    private String preferredTime;
 }

@@ -1,6 +1,7 @@
 package com.nunes.Impulso.controller;
 
 import com.nunes.Impulso.domain.daily_check.DailyCheck;
+import com.nunes.Impulso.exeptions.busines.Code;
 import com.nunes.Impulso.service.DailyCheckService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +19,8 @@ public class DailyCheckController {
 
     @PostMapping("/complete")
     public ResponseEntity<String> completeDailyCheck (@RequestHeader("Authorization") String Token) {
-        return ResponseEntity.status(201).body(dailyCheckService.completeDailyCheck(Token));
+        String message = dailyCheckService.completeDailyCheck(Token);
+        return ResponseEntity.status(201).body(message);
     }
 
     @GetMapping("/search")
